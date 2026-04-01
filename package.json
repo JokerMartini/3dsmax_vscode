@@ -1,0 +1,128 @@
+{
+  "name": "3dsmax-vscode",
+  "displayName": "3ds Max",
+  "description": "Send MaxScript and Python code to Autodesk 3ds Max, with MaxScript language support",
+  "version": "0.1.0",
+  "publisher": "your-publisher-id",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Other"
+  ],
+  "keywords": [
+    "3ds max",
+    "maxscript",
+    "autodesk",
+    "3d",
+    "3dsmax"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/3dsmax-vscode"
+  },
+  "license": "MIT",
+  "main": "./dist/extension.js",
+  "os": [
+    "win32"
+  ],
+  "activationEvents": [],
+  "contributes": {
+    "commands": [
+      {
+        "command": "3dsmax-vscode.sendFile",
+        "title": "3ds Max: Send File"
+      },
+      {
+        "command": "3dsmax-vscode.sendSelection",
+        "title": "3ds Max: Send Selection"
+      },
+      {
+        "command": "3dsmax-vscode.selectInstance",
+        "title": "3ds Max: Select Instance"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "3dsmax-vscode.sendFile",
+        "key": "shift+enter",
+        "when": "editorTextFocus && resourceLangId =~ /maxscript|python/"
+      },
+      {
+        "command": "3dsmax-vscode.sendSelection",
+        "key": "alt+shift+e",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "3dsmax-vscode.selectInstance",
+        "key": "alt+shift+i"
+      }
+    ],
+    "configuration": {
+      "title": "3ds Max",
+      "properties": {
+        "3dsmax-vscode.extendSelectionToFullLines": {
+          "type": "boolean",
+          "default": true,
+          "description": "Extend selection to cover full lines before sending"
+        },
+        "3dsmax-vscode.wrapSelectionInParentheses": {
+          "type": "boolean",
+          "default": true,
+          "description": "Wrap MaxScript selection in parentheses for local scope"
+        }
+      }
+    },
+    "languages": [
+      {
+        "id": "maxscript",
+        "aliases": [
+          "MaxScript",
+          "maxscript",
+          "MXS"
+        ],
+        "extensions": [
+          ".ms",
+          ".mcr",
+          ".mse",
+          ".mzp"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "maxscript",
+        "scopeName": "source.maxscript",
+        "path": "./syntaxes/maxscript.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "maxscript",
+        "path": "./snippets/maxscript.json"
+      }
+    ]
+  },
+  "scripts": {
+    "compile": "npm run check-types && node esbuild.js",
+    "check-types": "tsc --noEmit",
+    "watch": "npm-run-all -p watch:*",
+    "watch:esbuild": "node esbuild.js --watch",
+    "watch:tsc": "tsc --noEmit --watch --project tsconfig.json",
+    "vscode:prepublish": "npm run package",
+    "package": "npm run check-types && node esbuild.js --production",
+    "lint": "eslint src/"
+  },
+  "dependencies": {
+    "koffi": "^2.9.0"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "@types/node": "^20.0.0",
+    "esbuild": "^0.20.0",
+    "typescript": "^5.3.0",
+    "npm-run-all": "^4.1.5"
+  }
+}

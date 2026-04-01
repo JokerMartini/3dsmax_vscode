@@ -1,0 +1,115 @@
+{
+    "Function (fn)": {
+        "prefix": "fn",
+        "body": [
+            "fn ${1:functionName} ${2:args} = (",
+            "\t$0",
+            ")"
+        ],
+        "description": "MaxScript function definition (short form)"
+    },
+    "Function (function)": {
+        "prefix": "function",
+        "body": [
+            "function ${1:functionName} ${2:args} = (",
+            "\t$0",
+            ")"
+        ],
+        "description": "MaxScript function definition (long form)"
+    },
+    "If-Do": {
+        "prefix": "ifdo",
+        "body": "if ${1:condition} do (${0})",
+        "description": "MaxScript if-do block"
+    },
+    "If-Then-Else": {
+        "prefix": "ite",
+        "body": [
+            "if ${1:condition} then (",
+            "\t${2}",
+            ") else (",
+            "\t$0",
+            ")"
+        ],
+        "description": "MaxScript if-then-else block"
+    },
+    "Struct Definition": {
+        "prefix": "struct",
+        "body": [
+            "struct ${1:structName} (",
+            "\t$0",
+            ")"
+        ],
+        "description": "MaxScript struct definition"
+    },
+    "Struct GUI Tool": {
+        "prefix": "structgui",
+        "body": [
+            "struct ${1:toolName} (",
+            "\trollout ro \"${2:$1}\" (",
+            "\t\t$0",
+            "\t),",
+            "",
+            "\tfn close = try (destroyDialog ro) catch (),",
+            "",
+            "\tfn show = (",
+            "\t\tcreatedialog ro",
+            "\t)",
+            ")",
+            "",
+            "global ${1} = ${1}()",
+            "${1}.show()"
+        ],
+        "description": "MaxScript struct with GUI rollout"
+    },
+    "Struct Module": {
+        "prefix": "structmod",
+        "body": [
+            "struct ${1:moduleName} (",
+            "\t$0",
+            ")",
+            "",
+            "global ${1} = ${1}()"
+        ],
+        "description": "MaxScript struct as module pattern"
+    },
+    "Rollout Dialog": {
+        "prefix": "rollout",
+        "body": [
+            "try (destroyDialog ${1:roName}) catch ()",
+            "rollout ${1} \"${2:$1}\" (",
+            "\t$0",
+            ")",
+            "createdialog ${1}"
+        ],
+        "description": "MaxScript rollout dialog"
+    },
+    "Rollout Group": {
+        "prefix": "group",
+        "body": [
+            "group \"${1:groupName}\" (",
+            "\t$0",
+            ")"
+        ],
+        "description": "MaxScript rollout group"
+    },
+    "Event Handler": {
+        "prefix": "on",
+        "body": "on ${1:control} ${2:event} do ($0)",
+        "description": "MaxScript event handler"
+    },
+    "For Loop": {
+        "prefix": "for",
+        "body": [
+            "for ${1:i} = ${2:1} to ${3:count} do (",
+            "\t$0",
+            ")"
+        ],
+        "description": "MaxScript for loop"
+    },
+    "For-Collect": {
+        "prefix": "forcollect",
+        "body": "for ${1:item} in ${2:collection} collect (${0:$1})",
+        "description": "MaxScript for-collect expression"
+    }
+}
