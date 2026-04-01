@@ -124,7 +124,7 @@ export class MaxConnection implements vscode.Disposable {
                 return false;
             }
 
-            winapi.sendText(listener, cmd);
+            winapi.sendText(listener, cmd + '\r\n');
             winapi.sendChar(listener, winapi.VK_RETURN);
             return true;
         } catch (e: unknown) {

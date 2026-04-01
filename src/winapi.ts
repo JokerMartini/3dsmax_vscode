@@ -35,13 +35,12 @@ const _GetClassNameA = user32.func(
     ['void *', 'uint8 *', 'int']
 );
 
-// Two SendMessageA variants: one for string lParam, one for integer lParam
 const _SendMessageStr = user32.func(
     '__stdcall', 'SendMessageA', 'intptr',
     ['void *', 'uint32', 'uintptr', 'str']
 );
 const _SendMessageInt = user32.func(
-    '__stdcall', 'SendMessageA', 'intptr',
+    '__stdcall', 'SendMessageW', 'intptr',
     ['void *', 'uint32', 'uintptr', 'intptr']
 );
 
