@@ -2,8 +2,9 @@
   "name": "3dsmax-vscode",
   "displayName": "3ds Max",
   "description": "Send MaxScript and Python code to Autodesk 3ds Max, with MaxScript language support",
-  "version": "0.1.0",
-  "publisher": "your-publisher-id",
+  "version": "0.1.1",
+  "publisher": "jokermartini",
+  "icon": "assets/icon.png",
   "engines": {
     "vscode": "^1.85.0"
   },

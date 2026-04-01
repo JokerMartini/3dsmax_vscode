@@ -212,6 +212,8 @@ Then press `F5`. Any changes you make to TypeScript files are recompiled automat
    # Paste your PAT when prompted
    ```
 
+6. You can upload it manually at https://marketplace.visualstudio.com/manage by clicking your publisher > New Extension > VS Code > drag/drop the .vsix file.
+
 ### Building a `.vsix` Package
 
 ```bash
